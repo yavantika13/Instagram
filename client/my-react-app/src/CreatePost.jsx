@@ -5,9 +5,9 @@ import Sidebar from "./SideBar";
 import { useNavigate } from "react-router-dom";
 import { createClient } from "@supabase/supabase-js";
 
-const supabaseUrl = "https://indnuvfocupdtnylnchk.supabase.co";
+const supabaseUrl = "https://cndvahzwfmggnmixqfgh.supabase.co";
 const supabaseKey =
-  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImluZG51dmZvY3VwZHRueWxuY2hrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjUyODA0NDQsImV4cCI6MjA4MDg1NjQ0NH0.9W5T2MhEW16pjR0dNZDdE_T2jQkY-1xpy6bAIyGFXtM";
+  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNuZHZhaHp3Zm1nZ25taXhxZmdoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjM2OTkyMDAsImV4cCI6MjA3OTI3NTIwMH0.o9zvjZOgLAC_MM-qwO7FO6EoxeKPQnSUla9sYvh3YKA";
 
 const supabase = createClient(supabaseUrl, supabaseKey);
 
@@ -49,13 +49,13 @@ const CreatePost = () => {
       const filePath = `insta_images/${Date.now()}_${img.name}`;
 
       const { data, error } = await supabase.storage
-        .from("insta") // bucket name
+        .from("I") // bucket name
         .upload(filePath, img, { upsert: true });
 
       if (error) throw error;
 
       // 2️⃣ Public URL create
-      const imgUrl = `${supabaseUrl}/storage/v1/object/public/insta/${filePath}`;
+      const imgUrl = `${supabaseUrl}/storage/v1/object/public/I/${filePath}`;
       console.log("Image URL:", imgUrl);
 
       // 3️⃣ Apne backend ko call karo
